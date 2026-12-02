@@ -49,9 +49,6 @@ function createPlateNumberCard(): HTMLElement {
     recompute();
   });
 
-  let tRSuffix = el('span', { className: 'field-suffix' }, ['min']);
-  let wSuffix = el('span', { className: 'field-suffix' }, ['min']);
-
   const tRField = createNumberField({
     label: '保留时间 tR',
     fixedSuffix: 'min',
@@ -67,10 +64,10 @@ function createPlateNumberCard(): HTMLElement {
 
   function syncSuffixes(): void {
     const u = timeUnitCtrl.getUnit();
-    tRSuffix = tRField.root.querySelector('.field-suffix') as HTMLSpanElement;
-    wSuffix = widthField.root.querySelector('.field-suffix') as HTMLSpanElement;
-    if (tRSuffix) tRSuffix.textContent = u;
-    if (wSuffix) wSuffix.textContent = u;
+    for (const f of [tRField, widthField]) {
+      const suf = f.root.querySelector('.field-suffix');
+      if (suf) suf.textContent = u;
+    }
   }
 
   const methodSwitch = createModeSwitch<PeakWidthMethod>(
@@ -217,16 +214,18 @@ function createResolutionCard(): HTMLElement {
       return;
     }
 
-    resultCard.showResult(
-      calcResolution({
-        method,
-        t1: pt1.value,
-        t2: pt2.value,
-        w1: pw1.value,
-        w2: pw2.value,
-        timeUnit: timeUnitCtrl.getUnit(),
-      }),
-    );
+    const res = calcResolution({
+      method,
+      t1: pt1.value,
+      t2: pt2.value,
+      w1: pw1.value,
+      w2: pw2.value,
+      timeUnit: timeUnitCtrl.getUnit(),
+    });
+    if (res.error) {
+      t2Field.setError(res.error);
+    }
+    resultCard.showResult(res);
   }
 
   return el('div', { className: 'card' }, [
@@ -371,13 +370,15 @@ function createRetentionFactorCard(): HTMLElement {
       return;
     }
 
-    resultCard.showResult(
-      calcRetentionFactor({
-        tR: ptR.value,
-        t0: pt0.value,
-        timeUnit: timeUnitCtrl.getUnit(),
-      }),
-    );
+    const res = calcRetentionFactor({
+      tR: ptR.value,
+      t0: pt0.value,
+      timeUnit: timeUnitCtrl.getUnit(),
+    });
+    if (res.error) {
+      t0Field.setError(res.error);
+    }
+    resultCard.showResult(res);
   }
 
   return el('div', { className: 'card' }, [

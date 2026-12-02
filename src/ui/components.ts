@@ -5,7 +5,7 @@ import {
   formatHydrateSuffix,
   WATER_MOLAR_MASS,
 } from '../core/compounds.ts';
-import { fmt, type CalcResult, type Unit } from '../core/units.ts';
+import { type CalcResult, type Unit } from '../core/units.ts';
 
 let uidCounter = 0;
 export function nextId(prefix: string): string {
@@ -183,10 +183,18 @@ export function createCompoundMolarMassPicker(opts: {
     id: hydrateSelectId,
     className: 'field-select-standalone',
   });
-  for (let n = 0; n <= 12; n++) {
-    const label = n === 0 ? '0 (无水)' : `${n} (${formatHydrateSuffix(n)})`;
-    hydrateSelect.appendChild(el('option', { value: String(n) }, [label]));
-  }
+  const populateHydrateOptions = (common?: readonly number[]): void => {
+    const prev = hydrateSelect.value || '0';
+    hydrateSelect.replaceChildren();
+    for (let n = 0; n <= 12; n++) {
+      const baseLabel = n === 0 ? '0 (无水)' : `${n} (${formatHydrateSuffix(n)})`;
+      const isCommon = common ? common.includes(n) : false;
+      const label = isCommon && n > 0 ? `${baseLabel} · 常见` : baseLabel;
+      hydrateSelect.appendChild(el('option', { value: String(n) }, [label]));
+    }
+    hydrateSelect.value = prev;
+  };
+  populateHydrateOptions();
   hydrateSelect.disabled = true;
 
   const hydrateInfo = el('div', { className: 'field-hint' }, [
@@ -201,6 +209,7 @@ export function createCompoundMolarMassPicker(opts: {
       // 用户手动改动摩尔质量时切回「手动输入」
       if (compoundSelect.value !== '') {
         compoundSelect.value = '';
+        populateHydrateOptions();
         hydrateSelect.disabled = true;
         hydrateInfo.textContent = `水合物按 M = M_无水 + n × ${WATER_MOLAR_MASS} 计算`;
       }
@@ -211,18 +220,20 @@ export function createCompoundMolarMassPicker(opts: {
   const syncFromSelection = (): void => {
     const comp = findCompoundById(compoundSelect.value);
     if (!comp) {
+      populateHydrateOptions();
       hydrateSelect.disabled = true;
       hydrateInfo.textContent = `水合物按 M = M_无水 + n × ${WATER_MOLAR_MASS} 计算`;
       opts.onChange();
       return;
     }
+    populateHydrateOptions(comp.commonHydrates);
     hydrateSelect.disabled = false;
     const n = Number(hydrateSelect.value);
     const effectiveM = calcHydrateMolarMass(comp.anhydrousM, n);
     molarMassField.setValueRaw(String(effectiveM));
     molarMassField.setError(null);
     if (n > 0) {
-      hydrateInfo.textContent = `当前使用 ${comp.formula}${formatHydrateSuffix(n)} 摩尔质量：${comp.anhydrousM} + ${n} × ${WATER_MOLAR_MASS} = ${fmt(effectiveM)} g/mol`;
+      hydrateInfo.textContent = `当前使用 ${comp.formula}${formatHydrateSuffix(n)} 摩尔质量：${comp.anhydrousM} + ${n} × ${WATER_MOLAR_MASS} = ${effectiveM} g/mol`;
     } else {
       hydrateInfo.textContent = `当前使用 ${comp.formula}（无水）摩尔质量：${comp.anhydrousM} g/mol`;
     }

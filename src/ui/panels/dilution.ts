@@ -264,6 +264,11 @@ export function createDilutionPanel(): HTMLElement {
       stockConcField.setError(pStock.status === 'error' ? pStock.message : null);
       finalVolField.setError(pVol.status === 'error' ? pVol.message : null);
       targetsErrorEl.textContent = pTargets.status === 'error' ? pTargets.message : '';
+      if (pTargets.status === 'error') {
+        targetsTextarea.setAttribute('aria-invalid', 'true');
+      } else {
+        targetsTextarea.removeAttribute('aria-invalid');
+      }
 
       if (pStock.status === 'error') {
         resultCard.showResult(errorResult(pStock.message));
@@ -293,6 +298,8 @@ export function createDilutionPanel(): HTMLElement {
       });
 
       if (res.error) {
+        targetsErrorEl.textContent = res.error;
+        targetsTextarea.setAttribute('aria-invalid', 'true');
         resultCard.showResult(res);
         return;
       }
