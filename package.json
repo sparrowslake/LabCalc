@@ -1,0 +1,26 @@
+{
+  "name": "labcalc",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LabCalc 实验室计算器 — 离线、可审计、展示推导步骤的实验室常用计算器 PWA",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "generate-pwa-assets": "pwa-assets-generator --preset minimal-2023 public/icons/icon.svg"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "@vite-pwa/assets-generator": "^2.0.0",
+    "typescript": "^5.8.2",
+    "vite": "^8.4.1",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "rollup": "4.69.2"
+  }
+}
