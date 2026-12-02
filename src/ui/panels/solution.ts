@@ -275,10 +275,7 @@ export function createSolutionPanel(): HTMLElement {
 
   const inputCard = el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['溶液配制计算']),
-        el('p', { className: 'card-desc' }, ['支持固体称量、已知称样量反推浓度及浓酸等液体试剂体积折算']),
-      ]),
+      el('h2', { className: 'card-title' }, ['溶液配制']),
     ]),
     modeSwitch,
     compoundPicker.root,

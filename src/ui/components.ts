@@ -334,16 +334,25 @@ export interface ResultCardHandle {
 /**
  * 通用结果卡片：aria-live="polite"，支持空输入占位、红色错误、主结果大字、步骤推导、黄色警告条、一键复制实验记录
  */
-export function createResultCard(title = '计算结果与推导步骤'): ResultCardHandle {
+export function createResultCard(
+  title = '计算结果',
+  options?: { embedded?: boolean },
+): ResultCardHandle {
   const bodyEl = el('div', {
     'aria-live': 'polite',
     'aria-atomic': 'true',
   });
 
-  const root = el('div', { className: 'card result-card' }, [
-    el('div', { className: 'card-header' }, [el('h3', { className: 'card-title' }, [title])]),
-    bodyEl,
-  ]);
+  const embedded = options?.embedded ?? false;
+  const root = embedded
+    ? el('div', { className: 'result-embedded' }, [
+        el('div', { className: 'result-embedded-title' }, [title]),
+        bodyEl,
+      ])
+    : el('div', { className: 'card' }, [
+        el('div', { className: 'card-header' }, [el('h3', { className: 'card-title' }, [title])]),
+        bodyEl,
+      ]);
 
   const showPlaceholder = (message = '输入参数后显示结果'): void => {
     bodyEl.replaceChildren(el('div', { className: 'result-placeholder' }, [message]));
@@ -466,8 +475,6 @@ export function createModeSwitch<T extends string>(
  */
 export function createDilutionConventionBox(): HTMLElement {
   return el('div', { className: 'convention-box' }, [
-    el('p', {}, ['稀释比例约定（本工具统一标准）：']),
-    el('p', {}, ['• 「稀释 n 倍」= 1 份母液 + (n − 1) 份稀释液，最终总体积为 n 份']),
-    el('p', {}, ['• 「比例 1:m」= 1 份母液 + m 份稀释液，对应稀释倍数 = m + 1']),
+    el('p', {}, ['稀释比例约定：「稀释 n 倍」= 1 份母液 + (n − 1) 份稀释液（终体积 n 份）；「比例 1:m」= 1 份母液 + m 份稀释液（稀释倍数 = m + 1）。']),
   ]);
 }

@@ -28,7 +28,7 @@ import {
 } from '../components.ts';
 
 function createConcConversionCard(): HTMLElement {
-  const resultCard = createResultCard('浓度换算结果');
+  const resultCard = createResultCard('换算结果', { embedded: true });
 
   const valField = createNumberField({
     label: '输入浓度数值',
@@ -78,22 +78,18 @@ function createConcConversionCard(): HTMLElement {
 
   return el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['1. 浓度换算（摩尔浓度 ↔ 质量浓度）']),
-        el('p', { className: 'card-desc' }, [
-          `支持 M / mM / µM / nM 与 mg/mL / µg/mL / g/L / %w/v / ppm 互转（ppm ${PPM_ASSUMPTION_NOTE}）`,
-        ]),
-      ]),
+      el('h2', { className: 'card-title' }, ['1. 浓度换算']),
+      el('span', { className: 'card-desc' }, [`ppm ${PPM_ASSUMPTION_NOTE}`]),
     ]),
     el('div', { className: 'form-grid' }, [valField.root]),
     el('div', { style: 'margin-top: 12px;' }, [compoundPicker.root]),
-    el('div', { style: 'margin-top: 16px;' }, [resultCard.root]),
+    resultCard.root,
   ]);
 }
 
 function createMassAmountCard(): HTMLElement {
   let dir: 'massToAmount' | 'amountToMass' = 'massToAmount';
-  const resultCard = createResultCard('质量 ↔ 物质的量换算结果');
+  const resultCard = createResultCard('换算结果', { embedded: true });
 
   const massField = createNumberField({
     label: '质量 m',
@@ -171,21 +167,18 @@ function createMassAmountCard(): HTMLElement {
 
   return el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['2. 质量 ↔ 物质的量']),
-        el('p', { className: 'card-desc' }, ['通过摩尔质量 M 在 g / mg / µg 与 mol / mmol / µmol 之间互转']),
-      ]),
+      el('h2', { className: 'card-title' }, ['2. 质量 ↔ 物质的量']),
     ]),
     dirSwitch,
     activeFieldHolder,
     el('div', { style: 'margin-top: 12px;' }, [compoundPicker.root]),
-    el('div', { style: 'margin-top: 16px;' }, [resultCard.root]),
+    resultCard.root,
   ]);
 }
 
 function createRatioConversionCard(): HTMLElement {
   let mode: RatioConvertMode = 'fromFactor';
-  const resultCard = createResultCard('稀释倍数 ↔ 比例换算结果');
+  const resultCard = createResultCard('换算结果', { embedded: true });
 
   const factorField = createNumberField({
     label: '稀释倍数 n',
@@ -260,15 +253,12 @@ function createRatioConversionCard(): HTMLElement {
 
   return el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['3. 稀释倍数 ↔ 比例']),
-        el('p', { className: 'card-desc' }, ['严格按母液与稀释液份数约定进行双向换算']),
-      ]),
+      el('h2', { className: 'card-title' }, ['3. 稀释倍数 ↔ 比例']),
     ]),
     createDilutionConventionBox(),
     modeSwitch,
     fieldHolder,
-    el('div', { style: 'margin-top: 16px;' }, [resultCard.root]),
+    resultCard.root,
   ]);
 }
 

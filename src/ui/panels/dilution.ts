@@ -391,10 +391,7 @@ export function createDilutionPanel(): HTMLElement {
 
   const inputCard = el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['稀释与标准曲线']),
-        el('p', { className: 'card-desc' }, ['单步 C₁V₁ = C₂V₂ 求解、多管标准曲线配制表（支持粘贴至 Excel）与比例换算']),
-      ]),
+      el('h2', { className: 'card-title' }, ['稀释与标准曲线']),
     ]),
     modeSwitch,
     modeBody,

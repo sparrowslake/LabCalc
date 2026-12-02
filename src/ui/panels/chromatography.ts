@@ -42,7 +42,7 @@ function createTimeUnitSelect(onChange: () => void): {
 
 function createPlateNumberCard(): HTMLElement {
   let method: PeakWidthMethod = 'baseline';
-  const resultCard = createResultCard('理论塔板数计算结果');
+  const resultCard = createResultCard('计算结果', { embedded: true });
 
   const timeUnitCtrl = createTimeUnitSelect(() => {
     syncSuffixes();
@@ -115,10 +115,7 @@ function createPlateNumberCard(): HTMLElement {
 
   return el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['1. 理论塔板数 N']),
-        el('p', { className: 'card-desc' }, ['可选基线峰宽 W 或半高峰宽 W½ 公式，输出保留 4 位有效数字']),
-      ]),
+      el('h2', { className: 'card-title' }, ['1. 理论塔板数 N']),
     ]),
     methodSwitch,
     el('div', { className: 'form-grid' }, [
@@ -126,13 +123,13 @@ function createPlateNumberCard(): HTMLElement {
       tRField.root,
       widthField.root,
     ]),
-    el('div', { style: 'margin-top: 16px;' }, [resultCard.root]),
+    resultCard.root,
   ]);
 }
 
 function createResolutionCard(): HTMLElement {
   let method: PeakWidthMethod = 'baseline';
-  const resultCard = createResultCard('分离度计算结果');
+  const resultCard = createResultCard('计算结果', { embedded: true });
 
   const timeUnitCtrl = createTimeUnitSelect(() => {
     syncSuffixes();
@@ -230,10 +227,8 @@ function createResolutionCard(): HTMLElement {
 
   return el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['2. 分离度 Rs']),
-        el('p', { className: 'card-desc' }, ['自动判定：≥ 1.5 合格 / 1.0–1.5 部分分离 / < 1.0 不合格']),
-      ]),
+      el('h2', { className: 'card-title' }, ['2. 分离度 Rs']),
+      el('span', { className: 'card-desc' }, ['≥ 1.5 合格 / 1.0–1.5 部分分离 / < 1.0 不合格']),
     ]),
     methodSwitch,
     el('div', { className: 'form-grid' }, [
@@ -243,12 +238,12 @@ function createResolutionCard(): HTMLElement {
       w1Field.root,
       w2Field.root,
     ]),
-    el('div', { style: 'margin-top: 16px;' }, [resultCard.root]),
+    resultCard.root,
   ]);
 }
 
 function createTailingFactorCard(): HTMLElement {
-  const resultCard = createResultCard('拖尾因子计算结果');
+  const resultCard = createResultCard('计算结果', { embedded: true });
 
   const timeUnitCtrl = createTimeUnitSelect(() => {
     syncSuffixes();
@@ -307,22 +302,20 @@ function createTailingFactorCard(): HTMLElement {
 
   return el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['3. 拖尾因子 T（USP）']),
-        el('p', { className: 'card-desc' }, [`T = (A + B) / (2A)；${TAILING_FACTOR_USP_HINT}`]),
-      ]),
+      el('h2', { className: 'card-title' }, ['3. 拖尾因子 T（USP）']),
+      el('span', { className: 'card-desc' }, [TAILING_FACTOR_USP_HINT]),
     ]),
     el('div', { className: 'form-grid' }, [
       timeUnitCtrl.root,
       aField.root,
       bField.root,
     ]),
-    el('div', { style: 'margin-top: 16px;' }, [resultCard.root]),
+    resultCard.root,
   ]);
 }
 
 function createRetentionFactorCard(): HTMLElement {
-  const resultCard = createResultCard('保留因子计算结果');
+  const resultCard = createResultCard('计算结果', { embedded: true });
 
   const timeUnitCtrl = createTimeUnitSelect(() => {
     syncSuffixes();
@@ -383,17 +376,15 @@ function createRetentionFactorCard(): HTMLElement {
 
   return el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['4. 保留因子 k']),
-        el('p', { className: 'card-desc' }, ['k = (tR − t₀) / t₀（要求 tR > t₀）']),
-      ]),
+      el('h2', { className: 'card-title' }, ['4. 保留因子 k']),
+      el('span', { className: 'card-desc' }, ['k = (tR − t₀) / t₀']),
     ]),
     el('div', { className: 'form-grid' }, [
       timeUnitCtrl.root,
       tRField.root,
       t0Field.root,
     ]),
-    el('div', { style: 'margin-top: 16px;' }, [resultCard.root]),
+    resultCard.root,
   ]);
 }
 

@@ -308,10 +308,7 @@ export function createBufferPanel(): HTMLElement {
 
   const inputCard = el('div', { className: 'card' }, [
     el('div', { className: 'card-header' }, [
-      el('div', {}, [
-        el('h2', { className: 'card-title' }, ['缓冲液配制（共轭酸碱双组分混合）']),
-        el('p', { className: 'card-desc' }, ['基于 Henderson-Hasselbalch 方程计算共轭酸与共轭碱的配比与用量']),
-      ]),
+      el('h2', { className: 'card-title' }, ['缓冲液配制']),
     ]),
     el('div', { className: 'convention-box' }, [el('p', {}, [BUFFER_PKA_FIXED_NOTE])]),
     el('div', { className: 'form-grid' }, [
